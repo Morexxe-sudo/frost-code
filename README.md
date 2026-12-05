@@ -10,7 +10,7 @@
 - **Write.** Completion that only suggests names that exist, Arabic that stays in order inside code, and a real terminal.
 - **Inspect.** Finds the slip before you run, explains it in plain words and shows the fix. Select lines and Explain says what each one does.
 - **Run.** One key runs it. Step through a program at any speed and watch every value change.
-- **Data and documents.** A CSV opens as a table, a database as its tables, and your program still reads the same file. Pictures, PDFs, Word documents, PowerPoint slides, sound, video, fonts, zips, Markdown, Jupyter notebooks and Excel workbooks open right beside your code.
+- **Data and documents.** A CSV opens as a table, a database as its tables, and your program still reads the same file. Pictures, PDFs, Word documents, PowerPoint slides, LibreOffice files, sound, video, fonts, zips, Markdown, Jupyter notebooks and Excel workbooks open right beside your code.
 - **Ask.** A tutor beside your code reviews, writes and edits, in English or Arabic, and its changes merge with yours. Offline models work with no internet.
 - **Build.** Web pages with a live preview, charts, servers, games and phone apps. For classes, exam mode keeps the questions sealed until the day and collects signed hand-ins.
 
