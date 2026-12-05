@@ -492,8 +492,8 @@ const AR = {
   foot: `${B('Frost Code')} مجاني للاستخدام الشخصي وفي الفصول الدراسية.`, lic: 'الترخيص', priv: 'الخصوصية', cred: 'شكر وتقدير',
 };
 const MSG = {
-  en: { start: 'Your download is starting.', busy: 'Downloads are busy right now. Please try again later.', err: 'The download could not start. Check your connection and try again.', latest: 'latest', win7: 'Windows 7', w10: 'Windows 10 & 11, 64-bit', w7: 'Windows 7, 64-bit', free: 'Free' },
-  ar: { start: 'بدأ التنزيل.', busy: 'التنزيلات مزدحمة الآن. حاول مرة أخرى لاحقًا.', err: 'تعذّر بدء التنزيل. تحقّق من اتصالك وحاول مرة أخرى.', latest: 'الأحدث', win7: 'Windows 7', w10: `${B('Windows 10')} و${B('11')}، ${B('64')} بت`, w7: `${B('Windows 7')}، ${B('64')} بت`, free: 'مجاني' },
+  en: { start: 'Your download is starting.', busy: 'Downloads are busy right now. Please try again later.', err: 'The download could not start. Check your connection and try again.', latest: 'latest', win7: 'Windows 7', w10: 'Windows 10 & 11, 64-bit', w7: 'Windows 7, 64-bit', portable: 'portable', wp: 'Windows 10 & 11, no install: unzip and run', free: 'Free' },
+  ar: { start: 'بدأ التنزيل.', busy: 'التنزيلات مزدحمة الآن. حاول مرة أخرى لاحقًا.', err: 'تعذّر بدء التنزيل. تحقّق من اتصالك وحاول مرة أخرى.', latest: 'الأحدث', win7: 'Windows 7', w10: `${B('Windows 10')} و${B('11')}، ${B('64')} بت`, w7: `${B('Windows 7')}، ${B('64')} بت`, portable: 'محمولة', wp: `${B('Windows 10')} و${B('11')}، دون تثبيت: فُكّ الضغط وشغّل`, free: 'مجاني' },
 };
 const EN = {};
 $$('[data-i]').forEach((el) => { EN[el.dataset.i] = el.innerHTML; });
@@ -520,7 +520,7 @@ function paintVersions() {
   sel.innerHTML = '';
   versions.forEach((v, i) => {
     const o = document.createElement('option');
-    o.value = v.id; o.textContent = v.version + (i === 0 ? ' · ' + m.latest : '') + (v.os === 'win7' ? ' · ' + m.win7 : '');
+    o.value = v.id; o.textContent = v.version + (i === 0 ? ' · ' + m.latest : '') + (v.os === 'win7' ? ' · ' + m.win7 : v.os === 'portable' ? ' · ' + m.portable : '');
     sel.append(o);
   });
   if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
@@ -529,7 +529,7 @@ function paintVersions() {
 }
 function meta() {
   const v = versions.find((x) => x.id === $('#ver').value) || versions[0];
-  if (v) $('#vmeta').innerHTML = `${B(mb(v.size))} · ${v.os === 'win7' ? MSG[lang].w7 : MSG[lang].w10}`;
+  if (v) $('#vmeta').innerHTML = `${B(mb(v.size))} · ${v.os === 'win7' ? MSG[lang].w7 : v.os === 'portable' ? MSG[lang].wp : MSG[lang].w10}`;
 }
 $('#ver').onchange = meta;
 fetch('/api/versions').then((r) => r.ok ? r.json() : Promise.reject()).catch(() => fetch('/versions.json').then((r) => r.json()))

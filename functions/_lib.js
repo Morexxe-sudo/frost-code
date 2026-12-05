@@ -16,9 +16,12 @@ export async function versions(ctx) {
       const m = await r.json(), id = os === 'win7' ? m.version + '-win7' : m.version;
       if (m.full?.url && !list.some((v) => v.id === id))
         list.push({ id, version: m.version, os, size: m.full.size, url: m.full.url, sha256: m.full.sha256 });
+      // the portable copy (a zip: unzip and run, nothing installed), offered beside the installer
+      if (m.portable?.url && !list.some((v) => v.id === m.version + '-portable'))
+        list.push({ id: m.version + '-portable', version: m.version, os: 'portable', size: m.portable.size, url: m.portable.url, sha256: m.portable.sha256 });
     } catch {}
   }
-  const key = (v) => v.version.split('.').map((n) => n.padStart(4, '0')).join('.') + (v.os === 'win' ? '1' : '0');
+  const key = (v) => v.version.split('.').map((n) => n.padStart(4, '0')).join('.') + (v.os === 'win' ? '2' : v.os === 'portable' ? '1' : '0');
   list.sort((a, b) => (key(a) < key(b) ? 1 : -1));
   cache = { at: Date.now(), list };
   return list;
@@ -27,6 +30,7 @@ export async function versions(ctx) {
 export function pick(list, id) {
   if (!id || id === 'latest') return list.find((v) => v.os === 'win');
   if (id === 'latest-win7') return list.find((v) => v.os === 'win7');
+  if (id === 'latest-portable') return list.find((v) => v.os === 'portable');
   return list.find((v) => v.id === id);
 }
 
