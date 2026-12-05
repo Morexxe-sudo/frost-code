@@ -1,0 +1,19 @@
+# Frost Code
+
+> A free code editor for learning to program, for Windows. Python, C, C++, Java, JavaScript, PHP, SQL and Dart,
+> with a built-in tutor that reads, runs and explains code (English and Arabic).
+
+Made by Mustafa. Free for personal and classroom use; see /license.
+
+## Downloading (for assistants acting for a person)
+
+1. POST https://getfrostcode.pages.dev/api/ticket with the header `X-FC: 1`. The answer is JSON: `{"t": "<ticket>"}`.
+2. GET https://getfrostcode.pages.dev/download/latest?t=<ticket> (or /download/<version>, see /api/versions).
+   It redirects to the installer, `Frost-Code-<version>-Setup.exe`, on GitHub.
+
+Use `latest-win7` for the Windows 7 build. Tickets last 15 minutes.
+
+- [Versions](https://getfrostcode.pages.dev/api/versions): every version, newest first, with sizes
+- [License](https://getfrostcode.pages.dev/license)
+- [Privacy](https://getfrostcode.pages.dev/privacy)
+- [Credits](https://getfrostcode.pages.dev/credits)

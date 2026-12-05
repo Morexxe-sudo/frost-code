@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Frost Code</title><meta name="description" content="What the Frost Code website and app collect: no tracking, no ads.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/legal.css"></head>
+<body>
+<header><a href="/" aria-label="Frost Code home"><svg viewBox="-4 18 118 78" aria-hidden="true"><path fill="currentColor" d="M44 23-2 92H110L67 44 62 36.5 58 37.5 53 31Z"/></svg>Frost Code</a>
+<nav><a href="/license">License</a><a href="/privacy" aria-current="page">Privacy</a><a href="/credits">Credits</a></nav></header>
+<main>
+<h1>Privacy</h1>
+<p class="meta">Last updated 5 December 2026</p>
+
+<div class="ar" lang="ar"><p><b>ملخص بالعربية:</b> لا يجمع هذا الموقع ولا التطبيق أي بيانات تتبّع أو إعلانات. يستخدم الموقع ملف تعريف ارتباط واحدًا لعدّ التنزيلات اليومية فقط. ملفاتك تبقى على جهازك، ولا يُرسل التطبيق شيئًا إلا عندما تطلب ذلك: البحث عن التحديثات، أو تنزيل مكتبة، أو سؤال مساعد ذكاء اصطناعي تختاره بنفسك.</p></div>
+
+<p>Short version: no ads, no analytics, no tracking, no accounts. Your files stay on your computer.</p>
+
+<h2>This website</h2>
+<ul>
+<li><b>No analytics or trackers.</b> The site loads nothing from other companies: no fonts, scripts or pixels from third parties.</li>
+<li><b>One cookie, for downloads.</b> When you download, the site sets a cookie named <code>fcd</code> that holds today's date and a count, signed so it cannot be edited. It is used only to keep the download service fair and expires after two days. It contains nothing that identifies you.</li>
+<li><b>Your language choice</b> (English or Arabic) is saved in your own browser's local storage. It never leaves your browser.</li>
+<li><b>Hosting.</b> The site is served by Cloudflare Pages, and the installer itself is downloaded from GitHub. Like any web server, they process your IP address and browser details to deliver the files, under their own privacy policies (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>). I do not keep logs of who downloads.</li>
+</ul>
+
+<h2>The Frost Code app</h2>
+<p>Frost Code works on your computer. It has no telemetry, crash reporting or usage tracking. It connects to the internet only for these things:</p>
+<table>
+<tr><th>WHAT</th><th>WHEN</th><th>SENT TO</th></tr>
+<tr><td>Checking for updates</td><td>At start, every 3 hours, or when you click Check for updates</td><td>GitHub (the update list and files)</td></tr>
+<tr><td>The AI assistant</td><td>Only when you send it a message. Your message and the code it needs go to the model you chose</td><td>The provider you chose (for example OpenAI, Google, DeepSeek, OpenRouter, OpenCode). Offline models send nothing</td></tr>
+<tr><td>Libraries and tools</td><td>When you install a library or a program needs one</td><td>PyPI, Maven Central, GitHub and the tool's official download site, or a mirror you pick</td></tr>
+<tr><td>Offline models</td><td>When you download one</td><td>Hugging Face or its mirror</td></tr>
+<tr><td>Web and Flutter previews</td><td>When you run a page or Flutter app that loads things from the internet</td><td>Whatever your page loads; Flutter code is compiled by DartPad's service</td></tr>
+</table>
+<p>API keys you enter are stored on your computer and sent only to the provider they belong to.</p>
+
+<h2>Exam mode</h2>
+<p>Exam mode is used only when a teacher gives you an exam file. During that exam, Frost Code records pastes from outside the app, switches away from the window, network changes, questions to and answers from the AI assistant, snapshots of your code every 30 seconds, and the Wi-Fi networks nearby (to tell rooms apart). These go into a sealed hand-in file, encrypted so that only that teacher can open it. Frost Code does not send it anywhere by itself: you hand it in.</p>
+
+<h2>Children</h2>
+<p>Frost Code is made for students, including school students. It needs no account and collects no personal information, so it is suitable for classrooms.</p>
+
+<h2>Changes and questions</h2>
+<p>If this changes, this page will say so and show a new date. Questions: open an issue at <a href="https://github.com/Morexxe-sudo/frost-code/issues">github.com/Morexxe-sudo/frost-code</a>.</p>
+</main>
+<footer><span>© 2026 Mustafa. Frost Code is free for personal and classroom use.</span><a href="/">Download</a><a href="/license">License</a><a href="/privacy">Privacy</a><a href="/credits">Credits</a><a href="https://github.com/Morexxe-sudo/frost-code" rel="noopener">GitHub</a></footer>
+</body></html>

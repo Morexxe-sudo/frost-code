@@ -1,0 +1,60 @@
+FROST CODE LICENSE
+Copyright (c) 2026 Mustafa. All rights reserved.
+Last updated 5 December 2026
+
+This license is an agreement between you and Mustafa, the author of Frost Code ("I", "me"). By installing or using Frost Code you accept it. If you do not accept it, do not install or use Frost Code.
+
+1. What you may do
+
+  - Download, install and use Frost Code free of charge, on as many computers as you like, for personal, educational and classroom use.
+  - Schools, colleges, universities and training centres may install it on their computers and use it in classes and exams.
+  - Share the unmodified installer with others, free of charge (for example on a USB drive for a class), as long as this license goes with it.
+  - Use, sell and publish the programs, files and other work you create with Frost Code. Your work is yours.
+
+2. What you may not do
+
+  - Sell, rent, lease or sublicense Frost Code, or charge for distributing it.
+  - Modify Frost Code, or distribute modified copies, repackaged installers or parts of it.
+  - Reverse engineer, decompile or disassemble it, except where the law allows this despite this restriction.
+  - Remove or change any copyright, license or attribution notice.
+  - Use the names "Frost Code" or "FROSTCORE", the mountain logo or the launch film in a way that suggests your product, service or copy comes from me or is endorsed by me.
+  - Use Frost Code to break the law, to cheat in an exam you are not allowed help in, or to get around an exam's rules.
+
+3. Ownership
+
+Frost Code, including its code, design, icons, the Frost Shard typeface, the launch film and this website, is © 2026 Mustafa, all rights reserved, except for the third-party components listed on the Credits (https://getfrostcode.pages.dev/credits) page. Those components remain the property of their authors and are licensed to you under their own licenses, which take precedence over this one for those components.
+
+4. The AI assistant and online services
+
+Frost Code can connect to AI models run by other companies (for example OpenAI, Google, DeepSeek, OpenRouter or OpenCode) and to package registries (such as PyPI and Maven Central). When you use them, their own terms and privacy policies apply, and you are responsible for any account or key you provide. AI answers and suggested code can be wrong, incomplete or insecure: review and test everything before you rely on it. Offline models run on your own computer.
+
+5. Exam mode
+
+Exam files are created by teachers, who are responsible for using exam mode lawfully and fairly, including telling students what is recorded. See the Privacy (https://getfrostcode.pages.dev/privacy) page for what an exam records.
+
+6. Updates
+
+Frost Code can check for, download and install updates. Updates are covered by this license unless they come with a different one.
+
+7. No warranty
+
+FROST CODE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND NON-INFRINGEMENT. I do not promise that it will be free of errors, work without interruption, or keep your files safe: keep backups of work that matters.
+
+8. Limitation of liability
+
+TO THE FULLEST EXTENT THE LAW ALLOWS, I AM NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF DATA, GRADES, PROFITS OR OPPORTUNITIES, ARISING FROM YOUR USE OF OR INABILITY TO USE FROST CODE, EVEN IF I WAS TOLD THEY WERE POSSIBLE. Because Frost Code is free, my total liability for any claim is limited to zero, or to the smallest amount the law permits where it does not allow zero. Some places do not allow these limits, so they may not apply to you in full.
+
+9. Ending this license
+
+This license ends automatically if you break it. When it ends, stop using Frost Code and delete your copies. Sections 3, 7, 8 and 10 continue after it ends.
+
+10. General
+
+  - I may change this license for future versions. The version that came with your copy applies to that copy.
+  - If any part of this license cannot be enforced, the rest still applies.
+  - This license is the whole agreement between us about Frost Code. Not enforcing a term is not a waiver of it.
+  - Questions and permission requests: open an issue at github.com/Morexxe-sudo/frost-code.
+
+This license covers Frost Code and this website (its code, text, design, the Frost Shard
+typeface and the launch film). Third-party components keep their own licenses: see CREDITS
+(https://getfrostcode.pages.dev/credits).

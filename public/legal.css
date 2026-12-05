@@ -1,0 +1,33 @@
+@font-face { font-family: Shard; src: url(/fonts/FrostShard.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: FCMono; src: url(/fonts/Mono.woff2) format('woff2'); font-display: swap; }
+:root { --paper: #fbfbfa; --ink: #111; --sub: #5d5d5d; --grid: rgba(0,0,0,.05); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+  background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: -1px -1px; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid #3d8de8; outline-offset: 3px; }
+header { display: flex; align-items: center; gap: 18px; padding: 14px max(16px, 5vw); }
+header a { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 22px/1 Shard, sans-serif; }
+header svg { width: 30px; height: 20px; }
+header nav { margin-inline-start: auto; display: flex; gap: 18px; font-size: 15px; }
+header nav a { font: inherit; }
+header nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+main { max-width: 760px; margin: 0 auto; padding: 7vh max(16px, 5vw) 12vh; }
+h1 { font: 400 clamp(44px, 7vw, 76px)/1.05 Shard, sans-serif; margin: 0 0 10px; }
+h2 { font: 600 19px/1.4 system-ui, sans-serif; margin: 2.2em 0 .5em; }
+.meta { font: 13px/1.5 FCMono, ui-monospace, monospace; color: var(--sub); margin: 0 0 2.4em; }
+.ar { direction: rtl; text-align: right; border-inline-start: 2px solid #000; padding: 4px 18px; margin: 0 0 2.4em; background: rgba(255,255,255,.7); }
+.ar p { margin: .4em 0; }
+p, li { max-width: 68ch; }
+ul { padding-inline-start: 1.2em; }
+li { margin: .35em 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 1em 0; }
+th, td { text-align: left; border-bottom: 1px solid #d6d6d6; padding: 8px 10px 8px 0; vertical-align: top; }
+th { font: 12px/1.4 FCMono, ui-monospace, monospace; color: var(--sub); font-weight: 400; letter-spacing: .04em; }
+td:last-child { color: var(--sub); }
+footer { background: #000; color: #8c8c8c; padding: 34px max(16px, 5vw); font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+footer a { color: #cfcfcf; text-decoration: none; } footer a:hover { color: #fff; text-decoration: underline; }
+footer span { flex: 1 1 260px; }
+@media (max-width: 600px) { table { font-size: 14px; } th:nth-child(3), td:nth-child(3) { display: none; } }

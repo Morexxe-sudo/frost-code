@@ -1,0 +1,9 @@
+{
+  "repo": "Morexxe-sudo/frostcore-updates",
+  "versions": [
+    { "id": "2.25.1", "version": "2.25.1", "os": "win", "date": "2026-12-03", "size": 453862494, "url": "https://github.com/Morexxe-sudo/frostcore-updates/releases/download/v2.25.1/Frost-Code-2.25.1-Setup.exe", "sha256": "70d26c6a14d7bca5421c44d0fab2eabbcd0eadac853772dcebb775ece8353ec1" },
+    { "id": "2.25.0", "version": "2.25.0", "os": "win", "date": "2026-12-03", "size": 453859762, "url": "https://github.com/Morexxe-sudo/frostcore-updates/releases/download/v2.25.0/Frost-Code-2.25.0-Setup.exe" },
+    { "id": "2.22.0", "version": "2.22.0", "os": "win", "date": "2026-11-25", "size": 447791305, "url": "https://github.com/Morexxe-sudo/frostcore-updates/releases/download/v2.22.0/FROSTCORE-2.22.0-Setup.exe" },
+    { "id": "2.22.0-win7", "version": "2.22.0", "os": "win7", "date": "2026-11-25", "size": 345196613, "url": "https://github.com/Morexxe-sudo/frostcore-updates/releases/download/v2.22.0/FROSTCORE-2.22.0-Win7-Setup.exe", "sha256": "9ff60772e9494226a336ddf56322dd631ed506f814d24f6493773d644342cdbf" }
+  ]
+}
