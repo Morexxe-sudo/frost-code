@@ -1,6 +1,6 @@
 # Frost Code
 
-> A free code editor for learning to program, for Windows. Python, C, C++, Java, JavaScript, PHP, SQL and Dart,
+> A free code editor for learning to program, for Windows. Python, C, C++, Java, JavaScript, PHP, SQL, Dart, Go, Kotlin, Lua and more,
 > with a built-in tutor that reads, runs and explains code (English and Arabic).
 
 Made by Mustafa. Free for personal and classroom use; see /license.
