@@ -203,6 +203,18 @@ section { padding: 0 var(--gut); }
 .note { font-size: 14px; color: #a8a8a8; max-width: 46ch; margin: 0; }
 .msg { min-height: 1.6em; font-size: 15px; color: #fff; margin: 0; }
 .msg.warn { color: #ffb38a; }
+/* phones: two doors, the same weight; the web version for iPhone, the APK for Android */
+.phones { margin-top: 9vh; width: min(720px, 100%); display: grid; justify-items: center; gap: 18px; }
+.phones h3 { font: 400 clamp(26px, 3vw, 34px)/1.2 Shard, var(--sans); margin: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.ph { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; text-align: start; padding: 20px 22px 18px; border: 1.5px solid #3a3a3a; border-radius: 2px;
+  text-decoration: none; color: #d8d8d8; font-size: 15px; line-height: 1.55; transition: border-color .15s, background-color .15s; }
+.ph b { font-size: 18px; font-weight: 600; color: #fff; }
+.ph .go { justify-self: start; margin-top: 6px; padding: 11px 16px; background: #fff; color: #000; font-size: 15px; border-radius: 2px; }
+.ph:hover { border-color: #fff; } .ph:hover .go { text-decoration: underline; text-underline-offset: 3px; }
+.ph.mine { border-color: #fff; background: rgba(255,255,255,.04); }
+.phones .note { max-width: 60ch; }
+@media (max-width: 620px) { .two { grid-template-columns: 1fr; } }
 
 footer { padding: 40px var(--gut) 34px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; border-top: 1px solid #1d1d1d; }
 footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
@@ -461,6 +473,22 @@ footer .c { color: #8c8c8c; flex: 1 1 260px; }
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
       <p class="note" data-i="smart">If Windows says it protected your PC, choose More info, then Run anyway. Frost Code updates itself after that: Settings → Computer → Check for updates.</p>
     </div>
+    <div class="phones after" id="phone">
+      <h3 data-i="phh">On a phone</h3>
+      <div class="two">
+        <a class="ph" href="/app/" id="ph-ios">
+          <b data-i="iosh">iPhone and iPad</b>
+          <span data-i="iosp">Open it in Safari, tap Share, then Add to Home Screen. It opens like an app and keeps working with no internet.</span>
+          <span class="go" data-i="iosg">Open Frost Code</span>
+        </a>
+        <a class="ph" href="/phone/Frost-Code.apk" download id="ph-and">
+          <b data-i="andh">Android</b>
+          <span data-i="andp">An 11 MB app with Python inside, so it runs with no internet. When Android asks, allow installs from your browser.</span>
+          <span class="go" data-i="andg">Download the APK</span>
+        </a>
+      </div>
+      <p class="note" data-i="phn">Python, JavaScript and web pages run on the phone itself. The first visit to the web version downloads about 2 MB, and Python 6 MB more the first time you run a program; after that both come from the phone.</p>
+    </div>
   </section>
 </main>
 
@@ -489,12 +517,30 @@ const AR = {
   s7h: 'ابنِ.', s7p: 'ثم ابنِ أشياء حقيقية: صفحات بمعاينة حيّة، ورسومًا بيانية، وخوادم، وألعابًا، وتطبيقات للهاتف. وللفصول: وضع الاختبار يُبقي الأسئلة مختومة حتى موعدها ويجمع تسليمات موقّعة.',
   tag: 'من الفكرة إلى كود يعمل.', ver: 'الإصدار',
   smart: `إن قال ${B('Windows')} إنه حمى جهازك، فاختر «مزيد من المعلومات» ثم «تشغيل على أي حال». بعدها يحدّث ${B('Frost Code')} نفسه: الإعدادات ← الكمبيوتر ← البحث عن تحديثات.`,
-  foot: `${B('Frost Code')} مجاني للاستخدام الشخصي وفي الفصول الدراسية.`, lic: 'الترخيص', priv: 'الخصوصية', cred: 'شكر وتقدير',
+  foot: `${B('Frost Code')} مجاني للاستخدام الشخصي وفي الفصول الدراسية.`,
+  phh: 'على الهاتف', iosh: `${B('iPhone')} و${B('iPad')}`, iosp: `افتحه في ${B('Safari')}، واضغط «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية». يُفتح كتطبيق ويبقى يعمل دون إنترنت.`, iosg: `افتح ${B('Frost Code')}`,
+  andh: 'أندرويد', andp: `تطبيق بحجم ${B('11 MB')} وفيه ${B('Python')}، فيعمل دون إنترنت. حين يسألك أندرويد، اسمح بالتثبيت من متصفحك.`, andg: `نزّل ملف ${B('APK')}`,
+  phn: `يعمل ${B('Python')} و${B('JavaScript')} وصفحات الويب على الهاتف نفسه. أول زيارة للنسخة على الويب تنزّل نحو ${B('2 MB')}، و${B('Python')} ${B('6 MB')} أخرى أول مرة تشغّل فيها برنامجًا، وبعدها يأتي كلاهما من الهاتف.`,
+  andc: 'تنزيل لأندرويد', iosm: 'مجاني · ثم «مشاركة» ← «إضافة إلى الشاشة الرئيسية»', andm: `مجاني · ${B('11 MB')} · يعمل دون إنترنت`, lic: 'الترخيص', priv: 'الخصوصية', cred: 'شكر وتقدير',
 };
 const MSG = {
   en: { start: 'Your download is starting.', busy: 'Downloads are busy right now. Please try again later.', err: 'The download could not start. Check your connection and try again.', latest: 'latest', win7: 'Windows 7', w10: 'Windows 10 & 11, 64-bit', w7: 'Windows 7, 64-bit', portable: 'portable', wp: 'Windows 10 & 11, no install: unzip and run', free: 'Free' },
   ar: { start: 'بدأ التنزيل.', busy: 'التنزيلات مزدحمة الآن. حاول مرة أخرى لاحقًا.', err: 'تعذّر بدء التنزيل. تحقّق من اتصالك وحاول مرة أخرى.', latest: 'الأحدث', win7: 'Windows 7', w10: `${B('Windows 10')} و${B('11')}، ${B('64')} بت`, w7: `${B('Windows 7')}، ${B('64')} بت`, portable: 'محمولة', wp: `${B('Windows 10')} و${B('11')}، دون تثبيت: فُكّ الضغط وشغّل`, free: 'مجاني' },
 };
+// a phone: the hero's button opens the phone version (iPhone) or downloads the APK (Android), and its door is marked
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const DROID = /Android/.test(navigator.userAgent);
+if (IOS || DROID) {
+  const a = $('.hero .cta .btn'), m = $('.hero .cta .meta');
+  a.href = IOS ? '/app/' : '/phone/Frost-Code.apk';
+  if (DROID) a.setAttribute('download', '');
+  a.dataset.act = 'phone';
+  a.querySelector('span').dataset.i = IOS ? 'iosg' : 'andc';
+  a.querySelector('span').textContent = IOS ? 'Open Frost Code' : 'Download for Android';
+  m.dataset.i = IOS ? 'iosm' : 'andm';
+  m.textContent = IOS ? 'Free · then Share → Add to Home Screen' : 'Free · 11 MB · works offline';
+  $(IOS ? '#ph-ios' : '#ph-and').classList.add('mine');
+}
 const EN = {};
 $$('[data-i]').forEach((el) => { EN[el.dataset.i] = el.innerHTML; });
 let lang = 'en';
@@ -550,7 +596,7 @@ async function download(id) {
   finally { setTimeout(() => { busy = false; }, 2500); }
 }
 $('#go').onclick = () => download($('#ver').value || 'latest');
-$('[data-act=latest]').onclick = (e) => { e.preventDefault(); $('#get').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); setTimeout(() => download('latest'), RM ? 0 : 900); };
+if ($('[data-act=latest]')) $('[data-act=latest]').onclick = (e) => { e.preventDefault(); $('#get').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); setTimeout(() => download('latest'), RM ? 0 : 900); };
 if (location.hash === '#busy') { $('#msg').className = 'msg warn'; $('#msg').textContent = MSG[lang].busy; }
 
 // ---------- the mountain (the film's geometry, icon units) ----------

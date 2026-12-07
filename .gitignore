@@ -1,3 +1,6 @@
 node_modules/
+# built by tools/web/site.sh from the app's source: the web edition and the phone APK (deployed, not kept in git)
+public/app/
+public/phone/
 .wrangler/
 .DS_Store

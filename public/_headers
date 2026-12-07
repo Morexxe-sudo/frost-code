@@ -8,3 +8,25 @@
   Cache-Control: public, max-age=31536000, immutable
 /og.jpg
   Cache-Control: public, max-age=86400
+/app/*
+  ! Content-Security-Policy
+  ! Permissions-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; frame-src 'self' blob: data:; media-src 'self' blob: data:; base-uri 'self'; frame-ancestors 'self'
+  Permissions-Policy: camera=(), geolocation=(), interest-cohort=(), microphone=(self)
+  X-Frame-Options: SAMEORIGIN
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-origin
+/app/py/pyodide*
+  Cache-Control: public, max-age=31536000, immutable
+/app/py/python_stdlib.zip
+  Cache-Control: public, max-age=31536000, immutable
+/app/sw.js
+  Cache-Control: no-cache
+/app/index.html
+  Cache-Control: no-cache
+/phone/*
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="Frost-Code.apk"
+  Cache-Control: public, max-age=3600
