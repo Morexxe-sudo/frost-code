@@ -2,7 +2,7 @@
 import pathlib
 
 OUT = pathlib.Path(__file__).parent / 'public'
-UPDATED = '5 December 2026'
+UPDATED = '8 December 2026'
 
 HEAD = '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -98,6 +98,16 @@ PRIVACY = '''
 </table>
 <p>API keys you enter are stored on your computer and sent only to the provider they belong to.</p>
 
+<h2>Frost Code on a phone</h2>
+<p>The phone version (the web app at <code>/app</code> and the Android app) keeps your files, settings and keys in the phone's own storage, for this site only. Nothing is uploaded. Python and the app are kept on the phone after the first visit. It connects to the internet for:</p>
+<table>
+<tr><th>WHAT</th><th>WHEN</th><th>SENT TO</th></tr>
+<tr><td>The app and Python</td><td>The first visit, and when an update is out</td><td>This site (Cloudflare Pages). The Android app carries both inside and skips this</td></tr>
+<tr><td>Extra Python libraries</td><td>When a program imports one that is not built in (numpy, for example)</td><td>jsDelivr, the CDN that serves Pyodide's libraries</td></tr>
+<tr><td>The AI assistant and voice typing</td><td>Only when you send a message or use the microphone with a Whisper key</td><td>The provider you chose, through this site's relay (<code>/api/relay</code>): AI services don't accept calls straight from a web page. The relay passes your request and key on and the answer back; it stores and logs neither</td></tr>
+<tr><td>Voice typing without a key</td><td>When you tap the microphone</td><td>Your phone's own speech service (Apple's on iPhone, Google's or the maker's on Android), under its own privacy policy</td></tr>
+</table>
+
 <h2>Exam mode</h2>
 <p>Exam mode is used only when a teacher gives you an exam file. During that exam, Frost Code records pastes from outside the app, switches away from the window, network changes, questions to and answers from the AI assistant, snapshots of your code every 30 seconds, and the Wi-Fi networks nearby (to tell rooms apart). These go into a sealed hand-in file, encrypted so that only that teacher can open it. Frost Code does not send it anywhere by itself: you hand it in.</p>
 
@@ -115,6 +125,7 @@ ROWS = [
     ('xterm.js', 'The terminal', 'MIT'),
     ('node-pty, electron-updater, undici', 'Terminal, updates, network', 'MIT'),
     ('Python 3.14', 'Running Python', 'PSF License'),
+    ('Pyodide 314.0.8', 'Python in the phone version (Python compiled to WebAssembly)', 'MPL-2.0; its bundled CPython: PSF License'),
     ('NumPy, pandas, SciPy, scikit-learn, Matplotlib, Pillow, fontTools, Pygments, Dulwich', 'Python libraries in the course pack', 'BSD-3-Clause, PSF-based, MIT-CMU, MIT, BSD-2-Clause, Apache-2.0'),
     ('llvm-mingw (Clang, LLVM, mingw-w64)', 'Compiling C and C++ on Windows', 'Apache-2.0 with LLVM Exception; mingw-w64: ZPL and public domain'),
     ('Tiny C Compiler', 'Quick C runs', 'LGPL-2.1'),
