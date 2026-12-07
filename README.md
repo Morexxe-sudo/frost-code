@@ -20,6 +20,8 @@
 2. Run `Frost-Code-<version>-Setup.exe`. If Windows says it protected your PC, choose **More info**, then **Run anyway**.
 3. After that, Frost Code updates itself: **Settings → Computer → Check for updates**. Updates are small patches with only what changed.
 
+On a phone: on an iPhone or iPad, open [getfrostcode.pages.dev/app](https://getfrostcode.pages.dev/app/) in Safari, tap **Share**, then **Add to Home Screen**. On Android, download the app from the site (11 MB). Python, JavaScript and web pages run on the phone itself, with no internet too.
+
 Installers are published as releases of [Morexxe-sudo/frostcore-updates](https://github.com/Morexxe-sudo/frostcore-updates/releases).
 
 ## License
@@ -40,6 +42,8 @@ The website, hosted on Cloudflare Pages:
 | `public/` | The site: one page (`index.html`, no frameworks, about 60 KB with fonts), the legal pages, `llms.txt` for AI assistants |
 | `functions/` | Pages Functions: `/api/versions`, `/api/ticket` and `/download/<version>`, which counts downloads in a signed cookie and redirects to the installer on GitHub |
 | `make_pages.py` | Builds the License, Privacy and Credits pages |
+| `public/app/`, `public/phone/` | The phone versions (the web app and the Android APK), built from the app's source by `tools/web/site.sh` in the app's repository; not kept in git |
+| `functions/api/relay.js` | The web app's requests to AI providers (they don't accept calls from a web page): only the providers the app lists, the user's key passed through, nothing kept |
 
 Deploy: `npx wrangler pages deploy public --project-name getfrostcode --branch main` (the `DL_KEY` secret signs tickets and the download count).
 New releases appear on the site by themselves (the functions read the update channel's manifests); `public/versions.json` keeps the older ones.
