@@ -85,6 +85,8 @@ section { padding: 0 var(--gut); }
   cursor: pointer; text-decoration: none; border-radius: 2px; transition: transform .12s; }
 .btn:hover { transform: translateY(-1px); } .btn:active { transform: translateY(1px); }
 .btn svg { width: 18px; height: 18px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.alt { background: none; color: #000; box-shadow: inset 0 0 0 1.5px #000; }
 .night .btn { background: #fff; color: #000; }
 .meta { font: 13px/1.5 var(--mono); color: var(--sub); }
 .meta a { text-underline-offset: 3px; }
@@ -308,7 +310,10 @@ footer .c { color: #8c8c8c; flex: 1 1 260px; }
     <h1 data-i="h1">From idea to running code.</h1>
     <p class="lead" data-i="lead" data-html>Frost Code is a free code editor for learning to program. Write Python, C, C++, Java, JavaScript, PHP, Go, Kotlin or forty more languages, and a tutor beside you reads it, runs it and explains it.</p>
     <div class="cta">
-      <a class="btn" href="#get" data-act="latest"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M4.5 7.5 9 12l4.5-4.5M3 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i="cta">Download for Windows</span></a>
+      <span class="btns">
+        <a class="btn" href="#get" data-act="latest"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M4.5 7.5 9 12l4.5-4.5M3 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i="cta">Download for Windows</span></a>
+        <a class="btn alt" href="#linux" data-act="linux"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M4.5 7.5 9 12l4.5-4.5M3 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i="lxb">Download for Linux</span></a>
+      </span>
       <span class="meta"><span class="v-latest">2.25.1</span> · <span data-i="free">Free</span> · Windows 10 &amp; 11</span>
     </div>
     <i class="pin" id="pin0" style="inset-inline-start: 47%; bottom: 13vh"></i>
@@ -575,14 +580,14 @@ if (IOS || DROID) {
   m.dataset.i = IOS ? 'iosm' : 'andm';
   m.textContent = IOS ? 'Free · then Share → Add to Home Screen' : 'Free · 11 MB · works offline';
   $(IOS ? '#ph-ios' : '#ph-and').classList.add('mine');
+  $('.hero .cta .btn.alt').remove();
 }
-// a Linux computer: the hero's button opens the Linux installers
+// a Linux computer: Linux becomes the main button, with Windows beside it
 const LINUX = !IOS && !DROID && /Linux|X11|CrOS/.test(navigator.userAgent);
 if (LINUX) {
-  const a = $('.hero .cta .btn'), m = $('.hero .cta .meta');
-  a.dataset.act = 'linux';
-  a.querySelector('span').dataset.i = 'lxb';
-  a.querySelector('span').textContent = 'Download for Linux';
+  const w = $('.hero .cta [data-act=latest]'), l = $('.hero .cta [data-act=linux]'), m = $('.hero .cta .meta');
+  l.classList.remove('alt'); w.classList.add('alt');
+  w.before(l);
   m.innerHTML = '<span class="v-lx"></span> · <span data-i="free">Free</span> · <span data-i="lxm">AppImage, .deb, .rpm, .pacman</span>';
 }
 const EN = {};
