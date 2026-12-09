@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frost Code</title>
-<meta name="description" content="Frost Code is a free code editor for learning to program. Python, C, C++, Java, JavaScript, PHP, Go, Kotlin and forty more languages, with a tutor that reads and runs your code. For Windows.">
+<meta name="description" content="Frost Code is a free code editor for learning to program. Python, C, C++, Java, JavaScript, PHP, Go, Kotlin and forty more languages, with a tutor that reads and runs your code. For Windows, Linux, Android and iPhone.">
 <meta name="theme-color" content="#fbfbfa">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Frost Code">
@@ -214,6 +214,32 @@ section { padding: 0 var(--gut); }
 .ph:hover { border-color: #fff; } .ph:hover .go { text-decoration: underline; text-underline-offset: 3px; }
 .ph.mine { border-color: #fff; background: rgba(255,255,255,.04); }
 .phones .note { max-width: 60ch; }
+/* Linux: one button, and under it every installer of the chosen version */
+.get { width: min(560px, 100%); }
+.lxb { display: inline-flex; align-items: center; gap: 12px; background: #000; color: #fff; border: 1.5px solid #fff; padding: 14px 20px; font-size: 16px;
+  border-radius: 2px; cursor: pointer; margin-top: 10px; }
+.lxb svg { width: 14px; height: 14px; transition: transform .2s; }
+.lxb[aria-expanded=true] svg { transform: rotate(180deg); }
+.lxb:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.lx { width: 100%; display: grid; gap: 10px; text-align: start; }
+.lx:not([hidden]) { animation: lx-in .22s ease-out; }
+@keyframes lx-in { from { opacity: 0; transform: translateY(-6px); } }
+.lxtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #d8d8d8; font-size: 15px; }
+.lxtop .sel select { padding: 8px 36px 8px 12px; font-size: 13px; }
+[dir=rtl] .lxtop .sel select { padding: 8px 12px 8px 36px; }
+.lxtop .sel::after { inset-inline-end: 13px; }
+.lxl { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lxr { width: 100%; display: grid; grid-template-columns: 9ch 1fr auto 16px; align-items: center; gap: 4px 16px; padding: 14px 16px; background: none;
+  border: 1.5px solid #3a3a3a; border-radius: 2px; color: #d8d8d8; text-align: start; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.lxr:hover, .lxr:focus-visible { border-color: #fff; background: rgba(255,255,255,.04); }
+.lxr b { font: 600 15px/1.3 var(--mono); color: #fff; direction: ltr; unicode-bidi: isolate; }
+.lxr .d { font-size: 14px; line-height: 1.45; color: #a8a8a8; }
+.lxr .z { font: 13px/1 var(--mono); color: var(--sub); white-space: nowrap; }
+.lxr svg { width: 16px; height: 16px; }
+.lx .note { max-width: none; }
+.lx code { font: 13px var(--mono); color: #d8d8d8; direction: ltr; unicode-bidi: isolate; }
+@media (max-width: 520px) { .lxr { grid-template-columns: 1fr auto 16px; } .lxr .d { grid-column: 1 / -1; grid-row: 2; } }
+@media (prefers-reduced-motion: reduce) { .lx:not([hidden]) { animation: none; } .lxb svg { transition: none; } }
 @media (max-width: 620px) { .two { grid-template-columns: 1fr; } }
 
 footer { padding: 40px var(--gut) 34px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; border-top: 1px solid #1d1d1d; }
@@ -472,6 +498,13 @@ footer .c { color: #8c8c8c; flex: 1 1 260px; }
       <p class="meta" id="vmeta">433 MB · Windows 10 &amp; 11, 64-bit</p>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
       <p class="note" data-i="smart">If Windows says it protected your PC, choose More info, then Run anyway. Frost Code updates itself after that: Settings → Computer → Check for updates.</p>
+      <button class="lxb" id="lxb" type="button" aria-expanded="false" aria-controls="lx"><span data-i="lxb">Download for Linux</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5 7 9.5 11.5 5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+      <div class="lx" id="lx" hidden>
+        <div class="lxtop"><span data-i="lxh">Pick the one for your Linux (64-bit)</span><span id="lxv"></span></div>
+        <ul class="lxl" id="lxl"></ul>
+        <p class="msg" id="lxmsg" role="status" aria-live="polite"></p>
+        <p class="note" data-i="lxn">A package (.deb, .rpm or .pacman) adds Frost Code to your app menu. The AppImage has to be allowed to run first: right-click it, then Properties, then Allow executing as program (or <code>chmod +x</code>).</p>
+      </div>
     </div>
     <div class="phones after" id="phone">
       <h3 data-i="phh">On a phone</h3>
@@ -521,11 +554,13 @@ const AR = {
   phh: 'على الهاتف', iosh: `${B('iPhone')} و${B('iPad')}`, iosp: `افتحه في ${B('Safari')}، واضغط «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية». يُفتح كتطبيق ويبقى يعمل دون إنترنت.`, iosg: `افتح ${B('Frost Code')}`,
   andh: 'أندرويد', andp: `تطبيق بحجم ${B('11 MB')} وفيه ${B('Python')}، فيعمل دون إنترنت. حين يسألك أندرويد، اسمح بالتثبيت من متصفحك.`, andg: `نزّل ملف ${B('APK')}`,
   phn: `يعمل ${B('Python')} و${B('JavaScript')} وصفحات الويب على الهاتف نفسه. أول زيارة للنسخة على الويب تنزّل نحو ${B('2 MB')}، و${B('Python')} ${B('6 MB')} أخرى أول مرة تشغّل فيها برنامجًا، وبعدها يأتي كلاهما من الهاتف.`,
+  lxb: `تنزيل لنظام ${B('Linux')}`, lxh: `اختر ما يناسب نظامك (${B('Linux')}، ${B('64')} بت)`, lxm: `${B('AppImage')} و${B('.deb')} و${B('.rpm')} و${B('.pacman')}`,
+  lxn: `الحزمة (${B('.deb')} أو ${B('.rpm')} أو ${B('.pacman')}) تضيف ${B('Frost Code')} إلى قائمة التطبيقات. أما ${B('AppImage')} فاسمح بتشغيله أولًا: انقر عليه بالزر الأيمن، ثم «خصائص»، ثم «السماح بتشغيله كبرنامج» (أو ${B('chmod +x')}).`,
   andc: 'تنزيل لأندرويد', iosm: 'مجاني · ثم «مشاركة» ← «إضافة إلى الشاشة الرئيسية»', andm: `مجاني · ${B('11 MB')} · يعمل دون إنترنت`, lic: 'الترخيص', priv: 'الخصوصية', cred: 'شكر وتقدير',
 };
 const MSG = {
-  en: { start: 'Your download is starting.', busy: 'Downloads are busy right now. Please try again later.', err: 'The download could not start. Check your connection and try again.', latest: 'latest', win7: 'Windows 7', w10: 'Windows 10 & 11, 64-bit', w7: 'Windows 7, 64-bit', portable: 'portable', wp: 'Windows 10 & 11, no install: unzip and run', free: 'Free' },
-  ar: { start: 'بدأ التنزيل.', busy: 'التنزيلات مزدحمة الآن. حاول مرة أخرى لاحقًا.', err: 'تعذّر بدء التنزيل. تحقّق من اتصالك وحاول مرة أخرى.', latest: 'الأحدث', win7: 'Windows 7', w10: `${B('Windows 10')} و${B('11')}، ${B('64')} بت`, w7: `${B('Windows 7')}، ${B('64')} بت`, portable: 'محمولة', wp: `${B('Windows 10')} و${B('11')}، دون تثبيت: فُكّ الضغط وشغّل`, free: 'مجاني' },
+  en: { start: 'Your download is starting.', busy: 'Downloads are busy right now. Please try again later.', err: 'The download could not start. Check your connection and try again.', latest: 'latest', win7: 'Windows 7', w10: 'Windows 10 & 11, 64-bit', w7: 'Windows 7, 64-bit', portable: 'portable', wp: 'Windows 10 & 11, no install: unzip and run', free: 'Free', none: 'The list of installers did not load. Check your connection, then reload the page.' },
+  ar: { start: 'بدأ التنزيل.', busy: 'التنزيلات مزدحمة الآن. حاول مرة أخرى لاحقًا.', err: 'تعذّر بدء التنزيل. تحقّق من اتصالك وحاول مرة أخرى.', latest: 'الأحدث', win7: 'Windows 7', w10: `${B('Windows 10')} و${B('11')}، ${B('64')} بت`, w7: `${B('Windows 7')}، ${B('64')} بت`, portable: 'محمولة', wp: `${B('Windows 10')} و${B('11')}، دون تثبيت: فُكّ الضغط وشغّل`, free: 'مجاني', none: 'تعذّر تحميل قائمة الملفات. تحقّق من اتصالك ثم أعد تحميل الصفحة.' },
 };
 // a phone: the hero's button opens the phone version (iPhone) or downloads the APK (Android), and its door is marked
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -540,6 +575,15 @@ if (IOS || DROID) {
   m.dataset.i = IOS ? 'iosm' : 'andm';
   m.textContent = IOS ? 'Free · then Share → Add to Home Screen' : 'Free · 11 MB · works offline';
   $(IOS ? '#ph-ios' : '#ph-and').classList.add('mine');
+}
+// a Linux computer: the hero's button opens the Linux installers
+const LINUX = !IOS && !DROID && /Linux|X11|CrOS/.test(navigator.userAgent);
+if (LINUX) {
+  const a = $('.hero .cta .btn'), m = $('.hero .cta .meta');
+  a.dataset.act = 'linux';
+  a.querySelector('span').dataset.i = 'lxb';
+  a.querySelector('span').textContent = 'Download for Linux';
+  m.innerHTML = '<span class="v-lx"></span> · <span data-i="free">Free</span> · <span data-i="lxm">AppImage, .deb, .rpm, .pacman</span>';
 }
 const EN = {};
 $$('[data-i]').forEach((el) => { EN[el.dataset.i] = el.innerHTML; });
@@ -562,29 +606,31 @@ let versions = [];
 const mb = (n) => Math.round(n / 1048576) + ' MB';
 function paintVersions() {
   const sel = $('#ver'), m = MSG[lang], cur = sel.value;
-  if (!versions.length) return;
+  paintLinux();
+  const win = versions.filter((v) => v.os !== 'linux');
+  if (!win.length) return;
   sel.innerHTML = '';
-  versions.forEach((v, i) => {
+  win.forEach((v, i) => {
     const o = document.createElement('option');
     o.value = v.id; o.textContent = v.version + (i === 0 ? ' · ' + m.latest : '') + (v.os === 'win7' ? ' · ' + m.win7 : v.os === 'portable' ? ' · ' + m.portable : '');
     sel.append(o);
   });
   if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
-  $$('.v-latest').forEach((e) => { e.textContent = versions[0].version; });
+  $$('.v-latest').forEach((e) => { e.textContent = win[0].version; });
   meta();
 }
 function meta() {
-  const v = versions.find((x) => x.id === $('#ver').value) || versions[0];
+  const v = versions.find((x) => x.id === $('#ver').value) || versions.find((x) => x.os !== 'linux');
   if (v) $('#vmeta').innerHTML = `${B(mb(v.size))} · ${v.os === 'win7' ? MSG[lang].w7 : v.os === 'portable' ? MSG[lang].wp : MSG[lang].w10}`;
 }
 $('#ver').onchange = meta;
 fetch('/api/versions').then((r) => r.ok ? r.json() : Promise.reject()).catch(() => fetch('/versions.json').then((r) => r.json()))
-  .then((d) => { versions = d.versions || []; paintVersions(); }).catch(() => {});
+  .then((d) => { versions = d.versions || []; }).catch(() => {}).finally(() => { listed = true; paintVersions(); });
+let listed = false;
 
 let busy = false;
-async function download(id) {
-  if (busy) return; busy = true;
-  const msg = $('#msg'); msg.className = 'msg'; msg.textContent = '';
+async function download(id, msg = $('#msg')) {
+  if (busy) return; busy = true; msg.className = 'msg'; msg.textContent = '';
   try {
     const r = await fetch('/api/ticket', { method: 'POST', headers: { 'x-fc': '1' } });
     const d = await r.json().catch(() => ({}));
@@ -597,6 +643,50 @@ async function download(id) {
 }
 $('#go').onclick = () => download($('#ver').value || 'latest');
 if ($('[data-act=latest]')) $('[data-act=latest]').onclick = (e) => { e.preventDefault(); $('#get').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); setTimeout(() => download('latest'), RM ? 0 : 900); };
+
+// ---------- Linux: one button opens every installer of the chosen version ----------
+const KINDS = {
+  appimage: ['AppImage', 'Any distribution, nothing to install', 'أي توزيعة، دون تثبيت'],
+  deb: ['.deb', 'Ubuntu, Debian, Linux Mint, Pop!_OS, Zorin OS', `${B('Ubuntu')} و${B('Debian')} و${B('Linux Mint')} و${B('Pop!_OS')} و${B('Zorin OS')}`],
+  rpm: ['.rpm', 'Fedora, openSUSE, Rocky Linux, AlmaLinux', `${B('Fedora')} و${B('openSUSE')} و${B('Rocky Linux')} و${B('AlmaLinux')}`],
+  pacman: ['.pacman', 'Arch Linux, Manjaro, EndeavourOS', `${B('Arch Linux')} و${B('Manjaro')} و${B('EndeavourOS')}`],
+  tar: ['.tar.gz', 'Any distribution: unpack it, then run frostcore', `أي توزيعة: فُكّ الضغط ثم شغّل ${B('frostcore')}`],
+};
+const DOWN = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M4.5 7.5 9 12l4.5-4.5M3 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+let lxPick = '';
+function paintLinux() {
+  const lx = versions.filter((v) => v.os === 'linux'), vers = [...new Set(lx.map((v) => v.version))];
+  $$('.v-lx').forEach((e) => { e.textContent = vers[0] || ''; });
+  const list = $('#lxl'), box = $('#lxv');
+  list.innerHTML = ''; box.innerHTML = '';
+  if (!vers.length) { if (listed) list.innerHTML = `<li class="note">${MSG[lang].none}</li>`; return; }
+  if (!vers.includes(lxPick)) lxPick = vers[0];
+  if (vers.length > 1) {
+    box.innerHTML = '<label class="sel"><select aria-label="Version"></select></label>';
+    const s = $('select', box);
+    vers.forEach((x, i) => s.append(new Option(x + (i === 0 ? ' · ' + MSG[lang].latest : ''), x)));
+    s.value = lxPick;
+    s.onchange = () => { lxPick = s.value; paintLinux(); };
+  } else box.innerHTML = `<span class="meta">${vers[0]} · ${MSG[lang].latest}</span>`;
+  for (const k of Object.keys(KINDS)) {
+    const v = lx.find((x) => x.version === lxPick && x.kind === k);
+    if (!v) continue;
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'lxr';
+    b.innerHTML = `<b>${KINDS[k][0]}</b><span class="d">${lang === 'ar' ? KINDS[k][2] : KINDS[k][1]}</span><span class="z">${B(mb(v.size))}</span>${DOWN}`;
+    b.onclick = () => download(v.id, $('#lxmsg'));
+    li.append(b); list.append(li);
+  }
+}
+function openLinux(open) {
+  $('#lx').hidden = !open; $('#lxb').setAttribute('aria-expanded', String(open));
+}
+$('#lxb').onclick = () => openLinux($('#lx').hidden);
+if ($('[data-act=linux]')) $('[data-act=linux]').onclick = (e) => {
+  e.preventDefault(); openLinux(true);
+  $('#lxb').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+};
+if (location.hash === '#linux') openLinux(true);
 if (location.hash === '#busy') { $('#msg').className = 'msg warn'; $('#msg').textContent = MSG[lang].busy; }
 
 // ---------- the mountain (the film's geometry, icon units) ----------

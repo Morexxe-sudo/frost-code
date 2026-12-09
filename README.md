@@ -20,6 +20,8 @@
 2. Run `Frost-Code-<version>-Setup.exe`. If Windows says it protected your PC, choose **More info**, then **Run anyway**.
 3. After that, Frost Code updates itself: **Settings → Computer → Check for updates**. Updates are small patches with only what changed.
 
+On Linux (64-bit), choose **Download for Linux** on the site and pick your kind of file: the AppImage (any distribution), a .deb (Ubuntu, Debian, Mint), .rpm (Fedora, openSUSE), .pacman (Arch, Manjaro) or a .tar.gz.
+
 On a phone: on an iPhone or iPad, open [getfrostcode.pages.dev/app](https://getfrostcode.pages.dev/app/) in Safari, tap **Share**, then **Add to Home Screen**. On Android, download the app from the site (11 MB). Python, JavaScript and web pages run on the phone itself, with no internet too.
 
 Installers are published as releases of [Morexxe-sudo/frostcore-updates](https://github.com/Morexxe-sudo/frostcore-updates/releases).
@@ -46,4 +48,4 @@ The website, hosted on Cloudflare Pages:
 | `functions/api/relay.js` | The web app's requests to AI providers (they don't accept calls from a web page): only the providers the app lists, the user's key passed through, nothing kept |
 
 Deploy: `npx wrangler pages deploy public --project-name getfrostcode --branch main` (the `DL_KEY` secret signs tickets and the download count).
-New releases appear on the site by themselves (the functions read the update channel's manifests); `public/versions.json` keeps the older ones.
+New releases appear on the site by themselves (the functions read the update channel's manifests, and `linux.json` there for the Linux installers, which `tools/desktop/publish_update.sh` writes); `public/versions.json` keeps the older ones.

@@ -21,6 +21,15 @@ export async function versions(ctx) {
         list.push({ id: m.version + '-portable', version: m.version, os: 'portable', size: m.portable.size, url: m.portable.url, sha256: m.portable.sha256 });
     } catch {}
   }
+  // Linux: every release's installers (AppImage, .deb, .rpm, .pacman, .tar.gz), written by tools/desktop/publish_update.sh
+  try {
+    const r = await fetch(RAW + 'linux.json', { cf: { cacheTtl: 300 } });
+    if (r.ok) for (const rel of (await r.json()).releases || [])
+      for (const f of rel.files || []) {
+        const id = rel.version + '-' + f.kind;
+        if (f.url && !list.some((v) => v.id === id)) list.push({ id, version: rel.version, os: 'linux', kind: f.kind, date: rel.date, size: f.size, url: f.url, sha256: f.sha256 });
+      }
+  } catch {}
   const key = (v) => v.version.split('.').map((n) => n.padStart(4, '0')).join('.') + (v.os === 'win' ? '2' : v.os === 'portable' ? '1' : '0');
   list.sort((a, b) => (key(a) < key(b) ? 1 : -1));
   cache = { at: Date.now(), list };
@@ -31,6 +40,8 @@ export function pick(list, id) {
   if (!id || id === 'latest') return list.find((v) => v.os === 'win');
   if (id === 'latest-win7') return list.find((v) => v.os === 'win7');
   if (id === 'latest-portable') return list.find((v) => v.os === 'portable');
+  const lx = /^latest-(appimage|deb|rpm|pacman|tar)$/.exec(id || '');
+  if (lx) return list.find((v) => v.os === 'linux' && v.kind === lx[1]);
   return list.find((v) => v.id === id);
 }
 
